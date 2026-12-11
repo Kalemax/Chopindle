@@ -23,8 +23,7 @@ export const rulesColors = [
     details: [
       "Opus within 10",
       "Wrong number",
-      "Key one letter off",
-      "Wrong accidental",
+      "Key within a whole step (if the key is C♯: B, C, D♭, D, D♯ and E♭ are yellow)",
     ],
   },
   { color: "green", name: "Green", label: "Correct" },
@@ -39,11 +38,10 @@ export const rulesExample = {
     { text: "Op. 15", color: "gray" },
     { text: "No. 2", color: "green" },
     { text: "in" },
-    { text: "F", color: "gray" },
-    { text: "♯", color: "yellow" },
+    { text: "F♯", color: "yellow" },
     { text: "major", color: "green" },
   ],
-  note: "The answer is a Nocturne No. 2 in a major key. It has an accidental, just not ♯. The opus and key letter are off.",
+  note: "The answer is a Nocturne No. 2 in a major key, within a whole step of F♯. The opus is more than 10 away.",
 };
 
 export const rulesFooter = "Good luck!";

@@ -74,13 +74,31 @@ function status(isMatch, isPartial = false) {
   return "gray";
 }
 
+// Half steps above C for each key letter, and how much an accidental shifts it
+const letterPitch = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+const accidentalShift = { b: -1, "#": 1 };
+
+// Distance in half steps between two keys, going whichever way round is shorter
+// (C♯ to B is 2, C♯ to D♭ is 0)
+function keyDistance(a, b) {
+  const pitch = (p) => letterPitch[p.key] + (accidentalShift[p.accidental] ?? 0);
+  const diff = (((pitch(a) - pitch(b)) % 12) + 12) % 12;
+  return Math.min(diff, 12 - diff);
+}
+
+// Green if the exact same key, yellow if within a whole step (2 half steps), gray otherwise
+function keyStatus(guess, answer) {
+  const sameKey = guess.key === answer.key && guess.accidental === answer.accidental;
+  return status(sameKey, keyDistance(guess, answer) <= 2);
+}
+
 // Pulls the video ID out of a "https://www.youtube.com/watch?v=ID" link
 function youtubeId(url) {
   return new URL(url).searchParams.get("v");
 }
 
-// A guess is correct when every component would be green. Number and
-// accidental are compared too, since a guess without them hides those parts.
+// A guess is correct when every component would be green. Number is
+// compared too, since a guess without one hides that part.
 function isCorrectGuess(guess, answer) {
   return (
     guess.type === answer.type &&
@@ -238,16 +256,10 @@ export default function RunGame() {
                                     </span>
                                 )}
                                 <span>in</span>
-                                {/*Green if correct, yellow if within one letter of the correct key, gray if wrong*/}
-                                <span className={`guessComponent ${status(g.key === piece.key, (Math.abs(g.key.charCodeAt(0) - piece.key.charCodeAt(0)) === 1 || Math.abs(g.key.charCodeAt(0) - piece.key.charCodeAt(0)) === 6))}`}>
-                                    {g.key}
+                                {/*Key letter and accidental together: green if the same key, yellow if within a whole step, gray if wrong*/}
+                                <span className={`guessComponent ${keyStatus(g, piece)}`}>
+                                    {g.key}{accidentalSymbols[g.accidental] ?? ""}
                                 </span>
-                                {/*Green if correct, yellow if an accidental is present but wrong, gray if wrong*/}
-                                {g.accidental != null && (
-                                    <span className={`guessComponent ${status(g.accidental === piece.accidental, g.accidental && piece.accidental)}`}>
-                                        {accidentalSymbols[g.accidental]}
-                                    </span>
-                                )}
                                 {/*Green if correct, gray if wrong*/}
                                 <span className={`guessComponent ${status(g.modality === piece.modality)}`}>
                                     {g.modality}

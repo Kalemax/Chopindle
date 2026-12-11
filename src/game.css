@@ -322,6 +322,11 @@
 }
 
 /* Yellow's cases in two columns to save height */
+/* An odd last bullet (like the long key rule) gets the full width */
+.rules-color-details li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .rules-color-details {
   display: grid;
   grid-template-columns: 1fr 1fr;

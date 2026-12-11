@@ -16,21 +16,27 @@ Click **How to Play** in the top-left corner at any time to see the rules.
 
 ### What the colors mean
 
-Each guess is split into parts: **type**, **opus**, **number**, **key**, **accidental** and **modality** (major/minor). Each part is colored on its own:
+Each guess is split into parts: **type**, **opus**, **number**, **key** (the letter and its accidental together, like C♯) and **modality** (major/minor). Each part is colored on its own:
 
 | Color | Meaning |
 | --- | --- |
 | 🟩 Green | Correct |
-| 🟨 Yellow | Close: the opus is within 10 of the answer, the guess and the answer both have a number but it's the wrong one, the key letter is one letter off (wrapping from G to A), or both have an accidental but it's the wrong one |
+| 🟨 Yellow | Close: the opus is within 10 of the answer, the guess and the answer both have a number but it's the wrong one, or the key is within a whole step of the answer's key |
 | ⬜ Gray | Incorrect |
 
 You win when **every** part of your guess matches the answer. If you haven't found it after 6 guesses, you lose and the answer is revealed.
 
 **Example:** if the answer is *Nocturne Op. 32 No. 2 in A♭ major* and you guess *Nocturne Op. 15 No. 2 in F♯ major*:
 
-| Nocturne | Op. 15 | No. 2 | F | ♯ | major |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| 🟩 | ⬜ | 🟩 | ⬜ | 🟨 | 🟩 |
+| Nocturne | Op. 15 | No. 2 | F♯ | major |
+| :---: | :---: | :---: | :---: | :---: |
+| 🟩 | ⬜ | 🟩 | 🟨 | 🟩 |
+
+F♯ is yellow because A♭ is a whole step away.
+
+#### How the key is colored
+
+The key is green only if it's exactly the same key. It's yellow if it's within a whole step (2 half steps) up or down, counting enharmonic spellings. For example, if the answer is in **C♯**, then **B, C, D♭, D, D♯ and E♭** are all yellow. Anything further away is gray.
 
 ## Getting started
 
