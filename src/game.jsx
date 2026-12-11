@@ -111,13 +111,24 @@ export default function RunGame() {
     [query]
   );
 
-  // The card is revealed once any guess has every component green
+  // The card is revealed once any guess has every component green...
   const solved = piece != null && guesses.some((g) => isCorrectGuess(g, piece));
+  // ...or once all the guesses are used up without getting it
+  const failed = !solved && guesses.length >= MAX_GUESSES;
+  const gameOver = solved || failed;
 
   function choose(chosen) {
+    if (gameOver) return;
     setGuesses((prev) => [...prev, chosen]);
     setQuery("");
     setOpen(false);
+  }
+
+  function playAgain() {
+    setPiece(getRandomPiece());
+    setQuery("");
+    setOpen(false);
+    setGuesses([]);
   }
 
   function onKeyDown(e) {
@@ -164,16 +175,17 @@ export default function RunGame() {
                     onFocus={() => setOpen(true)}
                     onBlur={() => setOpen(false)}
                     onKeyDown={onKeyDown}
+                    disabled={gameOver}
                     role="combobox"
                     aria-expanded={showDropdown}
                     aria-controls="piece-suggestions"
                     aria-autocomplete="list"
                 />
-                {/* Disable the button if there's no typed piece or if the answer piece hasn't been set yet */}
+                {/* Disable the button if there's no typed piece, no answer yet, or the game is over */}
                 <button
                 className="enter-button"
                 onClick={() => choose(typedPiece)}
-                disabled={!typedPiece || !piece} 
+                disabled={!typedPiece || !piece || gameOver}
                 >
                     Enter
                 </button>
@@ -249,9 +261,17 @@ export default function RunGame() {
 
 
 
-        {solved && (
+        {/* Shown when the game ends, whether the player won or ran out of guesses */}
+        {gameOver && (
             <div className="piece-card">
-                <h2 className="correct">Correct!</h2>
+                {solved ? (
+                    <h2 className="correct">Correct!</h2>
+                ) : (
+                    <>
+                        <h2 className="failed">Out of guesses!</h2>
+                        <p className="answer-label">The answer was:</p>
+                    </>
+                )}
                 <h2 className="piece-title">{formatTitle(piece)}</h2>
                 {/* Embedded YouTube player so users can listen without leaving the tab */}
                 <div className="video-embed">
@@ -263,16 +283,7 @@ export default function RunGame() {
                         allowFullScreen
                     />
                 </div>
-                <button
-                    className="play-again-button"
-                    onClick={() => {
-                        const random = getRandomPiece();
-                        setPiece(random);
-                        setQuery("");
-                        setOpen(false);
-                        setGuesses([]);
-                    }}
-                >
+                <button className="play-again-button" onClick={playAgain}>
                     Play again
                 </button>
             </div>

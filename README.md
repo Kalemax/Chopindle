@@ -1,6 +1,6 @@
 # Chopindle
 
-A Wordle-style guessing game for the piano music of Frédéric Chopin. A mystery piece is picked at random, and you guess Chopin pieces until you find it. Every guess is color-coded to show how close you are. Once you solve it, you can listen to the piece right in the page.
+A Wordle-style guessing game for the piano music of Frédéric Chopin. A mystery piece is picked at random, and you have 6 guesses to find it. Every guess is color-coded to show how close you are. When the game ends, win or lose, you can listen to the piece right in the page.
 
 Built with [React](https://react.dev/) and [Vite](https://vite.dev/).
 
@@ -9,8 +9,8 @@ Built with [React](https://react.dev/) and [Vite](https://vite.dev/).
 1. A mystery Chopin piece is picked when the page loads.
 2. Start typing any Chopin piece in the search box, for example `nocturne 9 2`, `ballade`, `etude 10` or `c# minor`. A dropdown shows the 10 best matches.
 3. Click a suggestion, or use <kbd>↑</kbd>/<kbd>↓</kbd> and <kbd>Enter</kbd> to select one, then press **Enter** to submit the guess.
-4. Use the colors to narrow it down until you find the piece.
-5. When you solve it, an embedded YouTube performance of the piece appears. Click **Play again** for a new round.
+4. Use the colors to narrow it down. You have **6 guesses**.
+5. When you solve it, or run out of guesses, a card reveals the piece with an embedded YouTube performance of it. Click **Play again** for a new round.
 
 Click **How to Play** in the top-left corner at any time to see the rules.
 
@@ -24,7 +24,7 @@ Each guess is split into parts: **type**, **opus**, **number**, **key**, **accid
 | 🟨 Yellow | Close: the opus is within 10 of the answer, the guess and the answer both have a number but it's the wrong one, the key letter is one letter off (wrapping from G to A), or both have an accidental but it's the wrong one |
 | ⬜ Gray | Incorrect |
 
-You win when **every** part of your guess matches the answer.
+You win when **every** part of your guess matches the answer. If you haven't found it after 6 guesses, you lose and the answer is revealed.
 
 **Example:** if the answer is *Nocturne Op. 32 No. 2 in A♭ major* and you guess *Nocturne Op. 15 No. 2 in F♯ major*:
 
@@ -72,7 +72,7 @@ Chopindle/
 ├── public/              # Static files (favicon, icons)
 └── src/
     ├── main.jsx         # Entry point: mounts the app
-    ├── game.jsx         # The game: search, guesses, color logic, solved card
+    ├── game.jsx         # The game: search, guesses, color logic, guess limit, end card
     ├── HowToPlay.jsx    # "How to Play" button and rules popup
     ├── rules.js         # Text of the rules popup (edit the rules here)
     ├── chopinPieces.js  # The list of pieces and random piece picker

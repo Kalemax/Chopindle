@@ -6,8 +6,8 @@ export const rulesTitle = "How to Play";
 export const rulesSteps = [
   "A mystery Chopin piece is picked when the page loads.",
   "Search for a piece, pick a suggestion, and press Enter to guess.",
-  "Use the colors to narrow it down until you find it.",
-  "Solve it to listen, then click \"Play again\" for a new round.",
+  "Use the colors to narrow it down. You have 6 guesses!",
+  "Win or lose, listen to the piece, then click \"Play again\" for a new round.",
 ];
 
 // The color key, shown under `rulesColorsTitle`.
