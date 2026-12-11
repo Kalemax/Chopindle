@@ -4,7 +4,7 @@ import { chopinPieces, getRandomPiece } from "./chopinPieces.js";
 import HowToPlay from "./HowToPlay.jsx";
 
 const accidentalSymbols = { b: "♭", "#": "♯" };
-const MAX_SUGGESTIONS = 10;
+const MAX_SUGGESTIONS = 5;
 const MAX_GUESSES = 6;
 const MAX_OPUS_DIFF = 10; // for yellow status
 
@@ -34,21 +34,29 @@ function searchText(piece) {
     piece.key,
     accidentalWords[piece.accidental] ?? "",
     piece.modality,
+    ...(piece.nicknames ?? []),
   ]
     .join(" ")
     .toLowerCase();
 }
 
+// Every word of a piece's nicknames, e.g. ["minute", "waltz", "little", "dog"]
+function nicknameWords(piece) {
+  return (piece.nicknames ?? []).join(" ").toLowerCase().split(/\s+/).filter(Boolean);
+}
+
 // Lower is better; null means no match. Every typed word must match; words
-// matching at the start of a field word or the title rank higher.
+// matching the start of the title or a nickname word rank highest, then the
+// start of any other field word.
 function scorePiece(piece, text, query) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   if (words.length === 0) return null;
   const title = formatTitle(piece).toLowerCase();
   const fieldWords = text.split(/\s+/);
+  const nickWords = nicknameWords(piece);
   let score = 0;
   for (const word of words) {
-    if (title.startsWith(word)) score += 0;
+    if (title.startsWith(word) || nickWords.some((w) => w.startsWith(word))) score += 0;
     else if (fieldWords.some((w) => w.startsWith(word))) score += 1;
     else if (text.includes(word)) score += 3;
     else return null;
@@ -57,6 +65,15 @@ function scorePiece(piece, text, query) {
 }
 
 const indexed = chopinPieces.map((piece) => ({ piece, text: searchText(piece) }));
+
+// The nickname to show next to a suggestion: the one the query matches, if any
+function matchedNickname(piece, query) {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  return (piece.nicknames ?? []).find((nick) => {
+    const nickWords = nick.toLowerCase().split(/\s+/);
+    return words.some((word) => nickWords.some((w) => w.startsWith(word)));
+  });
+}
 
 function getSuggestions(query) {
   return indexed
@@ -225,7 +242,10 @@ export default function RunGame() {
                 }}
                 onMouseEnter={() => setHighlighted(i)}
               >
-                {formatTitle(s)}
+                <span>{formatTitle(s)}</span>
+                {matchedNickname(s, query) && (
+                  <span className="suggestion-nickname">“{matchedNickname(s, query)}”</span>
+                )}
               </li>
             ))}
           </ul>

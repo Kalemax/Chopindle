@@ -7,7 +7,7 @@ Built with [React](https://react.dev/) and [Vite](https://vite.dev/).
 ## How to play
 
 1. A mystery Chopin piece is picked when the page loads.
-2. Start typing any Chopin piece in the search box, for example `nocturne 9 2`, `ballade`, `etude 10` or `c# minor`. A dropdown shows the 10 best matches.
+2. Start typing any Chopin piece in the search box, for example `nocturne 9 2`, `ballade`, `c# minor`, or a nickname like `revolutionary` or `raindrop`. A dropdown shows the 5 best matches.
 3. Click a suggestion, or use <kbd>↑</kbd>/<kbd>↓</kbd> and <kbd>Enter</kbd> to select one, then press **Enter** to submit the guess.
 4. Use the colors to narrow it down. You have **6 guesses**.
 5. When you solve it, or run out of guesses, a card reveals the piece with an embedded YouTube performance of it. Click **Play again** for a new round.
@@ -104,6 +104,7 @@ Every piece lives in [`src/chopinPieces.js`](src/chopinPieces.js) as one object:
 | `key` | Key letter, `"A"` through `"G"` |
 | `accidental` | `"b"` (flat), `"#"` (sharp) or `null` |
 | `modality` | `"major"` or `"minor"` |
+| `nicknames` | Optional list of nicknames you can search by, e.g. `["Minute Waltz", "Little Dog"]` |
 | `youtube` | Link to a performance of only this piece, shown when the puzzle is solved |
 
 New pieces show up in the search and can be picked as answers automatically.
