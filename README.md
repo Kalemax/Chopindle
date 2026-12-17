@@ -104,7 +104,7 @@ Every piece lives in [`src/chopinPieces.js`](src/chopinPieces.js) as one object:
 | `key` | Key letter, `"A"` through `"G"` |
 | `accidental` | `"b"` (flat), `"#"` (sharp) or `null` |
 | `modality` | `"major"` or `"minor"` |
-| `nicknames` | Optional list of nicknames you can search by, e.g. `["Minute Waltz", "Little Dog"]` |
+| `nicknames` | Optional list of nicknames you can search by, e.g. `["Aeolian Harp", "Shepherd Boy"]` |
 | `youtube` | Link to a performance of only this piece, shown when the puzzle is solved |
 
 New pieces show up in the search and can be picked as answers automatically.
